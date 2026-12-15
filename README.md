@@ -132,7 +132,7 @@ Markdown-only skills for making product short videos. See each README for instal
 
 | Skill | Description | Version |
 |-------|-------------|---------|
-| [product-page-video](skills/product-page-video/README.md) | 从商品页出短视频：先出发布片，再按视角 × 形式迭代；逐字稿标出处、模拟用户和只读预审，适合新人批量出片 | 1.0.0 |
+| [product-page-video](skills/product-page-video/README.md) | 从商品页出短视频：用广告思路先挖痛点、找卖点，每条只讲一个核心信息；逐字稿标出处、模拟用户和只读预审，适合新人批量出片 | 1.1.0 |
 | [blender-3d-shots](skills/blender-3d-shots/README.md) | 给短视频加 3D 镜头：判断放哪一下，用 Blender MCP 搭场景渲染，或 Three.js 拆解动画逐帧录屏 | 1.0.0 |
 
 ### BotLearn Agent Skills (6)
