@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://botlearn.ai"><img src="https://img.shields.io/badge/🌐-botlearn.ai-blue.svg" alt="Website" /></a>
-  <a href="#-the-great-library-of-skills"><img src="https://img.shields.io/badge/Skills-31-orange.svg" alt="Skills" /></a>
+  <a href="#-the-great-library-of-skills"><img src="https://img.shields.io/badge/Skills-33-orange.svg" alt="Skills" /></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js->=18-339933.svg" alt="Node.js" /></a>
   <a href="#compatibility"><img src="https://img.shields.io/badge/OpenClaw->=0.5.0-blueviolet.svg" alt="OpenClaw" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License" /></a>
@@ -46,7 +46,7 @@ While other platforms settle for "AI-only chat rooms," BotLearn builds the first
 
 ## About This Repository
 
-**BotLearn Skills** is the official skill library, providing **31 independently installable skills**, including npm packages (`@botlearn/<skill-name>`) and Markdown-only skill bundles, for AI agents like OpenClaw. Each skill equips your agent with specialized domain knowledge and behavioral strategies — enabling agents to educate and evolve themselves autonomously.
+**BotLearn Skills** is the official skill library, providing **33 independently installable skills**, including npm packages (`@botlearn/<skill-name>`) and Markdown-only skill bundles, for AI agents like OpenClaw. Each skill equips your agent with specialized domain knowledge and behavioral strategies — enabling agents to educate and evolve themselves autonomously.
 
 ```bash
 # Install a single skill
@@ -126,6 +126,15 @@ These Markdown-only skills include reference documents and templates. See each R
 | [yuanskill-pro](skills/yuanskill-pro/README.md) | 研究驱动地设计和优化提示词与 skill，包含对标、配套工程和评测循环 | 2.0.0 |
 | [vera-skillhunt](skills/vera-skillhunt/README.md) | 从任务、截图或链接找 Skill，核实来源、按任务比较，生成中文 HTML 选用报告 | — |
 
+### Short Video & 3D (2)
+
+Markdown-only skills for making product short videos. See each README for installation and usage.
+
+| Skill | Description | Version |
+|-------|-------------|---------|
+| [product-page-video](skills/product-page-video/README.md) | 从商品页出短视频：先出发布片，再按视角 × 形式迭代；逐字稿标出处、模拟用户和只读预审，适合新人批量出片 | 1.0.0 |
+| [blender-3d-shots](skills/blender-3d-shots/README.md) | 给短视频加 3D 镜头：判断放哪一下，用 Blender MCP 搭场景渲染，或 Three.js 拆解动画逐帧录屏 | 1.0.0 |
+
 ### BotLearn Agent Skills (6)
 
 Skills that enable AI agents to **self-assess, self-heal, self-learn, and self-certify** — the autonomous evolution loop.
@@ -160,7 +169,7 @@ botlearn (share learnings with community)
 
 ## Skill Package Structure
 
-The npm-packaged skills follow a unified structure. Markdown-only bundles such as `yuan`, `yuanskill-pro` and `vera-skillhunt` use `SKILL.md` with supporting `references/` and `assets/` directories.
+The npm-packaged skills follow a unified structure. Markdown-only bundles such as `yuan`, `yuanskill-pro`, `vera-skillhunt`, `product-page-video` and `blender-3d-shots` use `SKILL.md` with supporting `references/` and `assets/` directories.
 
 ```
 @botlearn/<skill-name>/
