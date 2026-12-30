@@ -125,7 +125,7 @@ These Markdown-only skills include reference documents and templates. See each R
 | [yuan](skills/yuan/README.md) | 研究驱动的脑爆与调研：拆解需求、分析竞品和开源实现，交付带来源的方案文档 | 1.1.0 |
 | [yuanskill-pro](skills/yuanskill-pro/README.md) | 研究驱动地设计和优化提示词与 skill，包含对标、配套工程和评测循环 | 2.0.0 |
 | [vera-skillhunt](skills/vera-skillhunt/README.md) | 从任务、截图或链接找 Skill，核实来源、按任务比较，生成中文 HTML 选用报告 | — |
-| [x-workbench](skills/x-workbench/README.md) | 读本机各个 AI 应用的历史会话，搭出专属工作台并持续迭代：技能、守则、助手、定时任务和每日简报。默认落到 Paseo，另有豆包工作、WorkBuddy 的落地步骤（未实跑）；只在 macOS 上核对过 | 1.0.0 |
+| [x-workbench](skills/x-workbench/README.md) | 读本机各个 AI 应用的历史会话，搭出专属工作台并持续迭代：技能、守则、助手、定时任务和每日简报。默认落到 Paseo，另有豆包工作、WorkBuddy 的落地步骤（未实跑）；只在 macOS 上核对过 | 1.0.1 |
 
 ### Short Video & 3D (2)
 
