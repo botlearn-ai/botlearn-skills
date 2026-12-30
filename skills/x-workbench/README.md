@@ -1,6 +1,6 @@
 # x-workbench · 读你自己的使用记录，搭一套专属工作台
 
-版本 1.0.1。把它交给你电脑上的 AI 代理，它会读这台电脑上各个 AI 应用留下的历史会话，找出你反复在做的事和反复纠正的话，为你搭一套专属的工作台：技能、守则，按需加助手、定时任务和每日简报。之后说一句“迭代一下工作台”，它只看新的会话，给你一张调整建议。
+版本 1.0.2。把它交给你电脑上的 AI 代理，它会读这台电脑上各个 AI 应用留下的历史会话，找出你反复在做的事和反复纠正的话，为你搭一套专属的工作台：技能、守则，按需加助手、定时任务和每日简报。之后说一句“迭代一下工作台”，它只看新的会话，给你一张调整建议。
 
 适合：已经用过一段时间 AI 代理、想把反复交代的事固定下来的人。自己动手干活的人会得到一组技能，带人做决定的人会得到一份每日简报。
 不适合：只想打磨某一个技能的写法（用同库里的 yuanskill-pro），或者要开发 Paseo 插件本身。
@@ -37,14 +37,14 @@ https://github.com/botlearn-ai/botlearn-skills/tree/main/skills/x-workbench
 | `references/blocks.md` | 形态对照表、别处叫法的对应、公共插件、助手、定时任务、面板、升级阶梯 |
 | `references/templates.md` | 仓库结构、技能和入口技能的模板、守则、安装脚本、自检 |
 | `references/hosts.md` | 不在 Paseo 里时怎么落：豆包工作、WorkBuddy、其他宿主 |
-| `prompt.md` | 备用的合并版。它不是另一份东西，是把 `SKILL.md` 和 `references/` 下四份文件按顺序拼成的一整段，内容与它们相同。给不读技能目录的 AI 应用用，或者连不上 GitHub 时整段粘贴 |
-| `scripts/pack.mjs` | 把 `SKILL.md` 和四份参考文件拼成 `prompt.md` |
+| `assets/x-workbench-standalone.md` | 备用的单文件版。它不是另一份东西，是把 `SKILL.md` 和 `references/` 下四份文件按顺序拼成的一整段，内容与它们相同。给不读技能目录的 AI 应用用，或者连不上 GitHub 时整段粘贴 |
+| `scripts/pack.mjs` | 把 `SKILL.md` 和四份参考文件拼成 `assets/x-workbench-standalone.md` |
 | `evals/cases.md` | 题库：9 个用例和检查项，改动后用它复测 |
 | `CHANGELOG.md` | 版本记录，每条机制从哪里借来的，实测中改掉了哪些错 |
 
 ## 其他用法
 
-**整段粘贴（备用）。** 同样不用装任何东西，适合连不上 GitHub、或者 AI 应用取不了一个目录的时候：打开 [prompt.md](prompt.md)，全选复制，在 Paseo、豆包工作或 WorkBuddy 里新开一个会话，粘贴，发送。它的内容就是 `SKILL.md` 加四份参考文件。
+**整段粘贴（备用）。** 同样不用装任何东西，适合连不上 GitHub、或者 AI 应用取不了一个目录的时候：打开 [assets/x-workbench-standalone.md](assets/x-workbench-standalone.md)，全选复制，在 Paseo、豆包工作或 WorkBuddy 里新开一个会话，粘贴，发送。它的内容就是 `SKILL.md` 加四份参考文件。
 
 不管用一句话还是整段粘贴：在 Paseo 里，它搭的时候会把自己存进你的工作台仓库，之后直接说“迭代一下工作台”就行；在豆包工作或 WorkBuddy 里，迭代时把那句话或这段提示词再发一次。
 
@@ -62,7 +62,7 @@ mkdir -p ~/.agents/skills && cp -R x-workbench ~/.agents/skills/x-workbench
 
 装完新开一个会话，说“帮我搭一个自己的工作台”或“根据我的会话给我配一套”。文件夹名必须是 `x-workbench`，和 `SKILL.md` 里的 `name` 一致。
 
-维护者改了 `SKILL.md` 或 `references/` 下的文件后，在本目录运行 `node scripts/pack.mjs > prompt.md`，把 `prompt.md` 一起提交。
+维护者改了 `SKILL.md` 或 `references/` 下的文件后，在本目录运行 `node scripts/pack.mjs > assets/x-workbench-standalone.md`，把它一起提交。
 
 ## 它会问你什么
 
@@ -97,7 +97,7 @@ mkdir -p ~/.agents/skills && cp -R x-workbench ~/.agents/skills/x-workbench
 - 迭代、带着别处的家当搭建、老板、在 WorkBuddy 里的财务专员，这四个用例列出的期望全部达到。两个反例（只想做一个技能、只想用现成的工作台）是按装成技能的方式测的：让代理在 51 个技能的描述里选，没有误选本技能。
 - 在一台装了二十多种 AI 应用的真实电脑上做过只读的全机扫描：8 个来源读到了正文，其余写明了读不到的原因。
 - `references/discover.md` 里的三条提取命令，原样在真实数据上跑通过，只数了条数。
-- “最快的用法”那句话，在真实的 Paseo 里用 Claude 和 Codex 各试过一次，只让它取到临时目录、做到征求同意就停下：两边都取回了技能目录，读了 `SKILL.md` 和四份参考文件，查了环境，列出要读的范围并征求同意，然后停下。指向 `prompt.md` 的写法也各试过一次，同样走到了征求同意。
+- “最快的用法”那句话，在真实的 Paseo 里用 Claude 和 Codex 各试过一次，只让它取到临时目录、做到征求同意就停下：两边都取回了技能目录，读了 `SKILL.md` 和四份参考文件，查了环境，列出要读的范围并征求同意，然后停下。指向单文件版（当时叫 `prompt.md`）` 的写法也各试过一次，同样走到了征求同意。
 
 没有验证的：
 
@@ -115,5 +115,5 @@ mkdir -p ~/.agents/skills && cp -R x-workbench ~/.agents/skills/x-workbench
 ## 依赖
 
 - `jq`。读 Codex 的会话还需要 `zstd`，没有的话那一部分读不到，会被跳过。
-- `scripts/pack.mjs` 用 Node 18 以上运行，只有维护者重新生成 `prompt.md` 时才用得到。
+- `scripts/pack.mjs` 用 Node 18 以上运行，只有维护者重新生成单文件版时才用得到。
 - 在 Paseo 里有三个可选的第三方插件：Agent 观测台、Skills、Paseo Bots。它们不设沙箱，装了等于让作者的代码在你电脑上不受限制地运行。不装不影响技能使用；装不装，它会在蓝图里逐个问你。

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 把本技能合并成一段可以直接贴给代理的提示词，发给还没有任何工作台的新用户。
-// 用法：node scripts/pack.mjs > prompt.md
-// 改了 SKILL.md 或 references/ 下的文件后重跑一次，把 prompt.md 一起提交。
+// 用法：node scripts/pack.mjs > assets/x-workbench-standalone.md
+// 改了 SKILL.md 或 references/ 下的文件后重跑一次，把生成的单文件版一起提交。
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
