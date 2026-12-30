@@ -6,12 +6,12 @@
 
 | 看到什么 | 宿主 | 怎么落 |
 |---|---|---|
+| 这个会话的可用技能里有 `workbench-creator` 和 `plugin-creator` | 豆包工作 | 第 3 节 |
+| 这个会话的可用技能里有 `expert-manager` | WorkBuddy | 第 4 节 |
 | `paseo --version` 能用 | Paseo | 照正文的第 4 到 9 步 |
-| 可用技能里有 `workbench-creator` 和 `plugin-creator` | 豆包工作 | 第 3 节 |
-| 可用技能里有 `expert-manager` | WorkBuddy | 第 4 节 |
 | 都不是 | 其他 | 第 5 节 |
 
-从上往下取第一条符合的。只看命令和技能是否真的可用，不看环境变量。
+从上往下取第一条符合的。前两条排在前面，是因为这两个技能只有在那个应用里面才看得到，而 `paseo` 命令装过就到处能用。只看命令和技能是否真的可用，不看环境变量。
 
 ## 2 在别的宿主里通用的几条
 
@@ -22,16 +22,16 @@
 
 ## 3 豆包工作
 
-对应关系：一个场景是一个工作台；技能打成一个个人插件；守则写进工作台的背景说明；他的原话做成首页按钮和输入框上方的推荐入口；定时任务对应“自动任务”。
+对应关系：一个场景是一个工作台；技能打成一个个人插件；守则写进工作台的背景说明；他的原话做成输入框上方的推荐入口，点一下就预填；首页用欢迎语；定时任务对应“自动任务”。
 
 做法以宿主自带的 `plugin-creator` 技能为准，它是官方说明，先读它再动手。下面是实测过的顺序和容易踩的坑：
 
-1. 登录：`dbx auth status`。没登录就运行 `dbx auth login --begin`，把授权地址和验证码给他，由他本人在浏览器里同意，不替他点。
+1. 登录：`dbx auth status`。没登录就运行 `dbx auth login --begin`，把授权地址和验证码给他，由他本人在浏览器里同意，不替他点；他同意后运行 `dbx auth login --complete <设备码>` 完成登录。
 2. 技能先行：`dbx init <插件名>`，把蓝图里的技能写进 `skills/<技能名>/SKILL.md`。frontmatter 里要有 `metadata.display_name` 和 `metadata.display_description`，正文末尾要有缺文件、缺参数、未授权三条执行边界。然后 `dbx upload --source personal`。
 3. 工作台：先 `dbx list --source personal --type workbench --json`。已有同名的就 `dbx pull --id <id> --source personal` 拉下来原地升级，没有才 `dbx init <名> --workbench`。
 4. 预装：`dbx workbench resource search --source personal --json` 拿到刚上传的技能的 `id`，连同要用的现成技能和插件，写进 `com.doubao/workbench/preinstall-resources.json`。
 5. 清单：`com.doubao/workbench/manifest.json` 里，`additionalContext` 写守则和范围；`reconfig.recommendations` 给每个技能配一个入口，子项用他的原话预填。入口引用的 `type` 和 `id` 必须和预装清单里的同一条一致。
-6. 首页：默认用欢迎语（`overlay`）就够。要整页自定义（`takeover`）时，页面必须完成宿主握手，打包脚本不要压缩，压缩后预检会报“未处理 ping”。
+6. 首页：用欢迎语（`overlay`），不做整页自定义。
 7. 预览和保存：`dbx dev --agent` 起本地模拟器，诊断里没有错误后，`dbx upload --source personal`。保存个人版不走对话额度，免提审，只有他自己看得到。
 
 - 没有 `dbx` 时按 `plugin-creator` 里的说明安装。新版 npm 默认不允许直接从网址装包，先把安装包下载到本地再装。
