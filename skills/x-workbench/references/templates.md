@@ -28,6 +28,7 @@
 - 技能是 `x-<场景>-<工作>`，入口技能是 `x-<场景>`，助手是 `x-<场景>-<角色>`。`common` 里的不带场景名。
 - 只用小写字母、数字和连字符。目录名、文件名和 frontmatter 的 `name` 三者一致。
 - 名字要让人一眼看出用途，例如 `x-ops-review-triage`，不要 `x-ops-helper`。
+- 起名前先看 `~/.agents/skills` 和 `~/.claude/skills` 里有没有同名的。有就换一个名字，不和他已有的技能撞名。
 
 ## 3 技能
 
@@ -166,7 +167,9 @@ for root in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
   for dir in "$REPO"/workbenches/*/skills/*/; do
     if [ ! -f "$dir/SKILL.md" ]; then continue; fi
     link="$root/$(basename "$dir")"
-    if [ -e "$link" ] && [ ! -L "$link" ]; then echo "冲突，跳过：${link}"; continue; fi
+    if [ -L "$link" ]; then
+      case "$(readlink "$link")" in "$REPO"/*) ;; *) echo "冲突，跳过：${link} 已经指向别处"; continue ;; esac
+    elif [ -e "$link" ]; then echo "冲突，跳过：${link}"; continue; fi
     ln -sfn "${dir%/}" "$link"
   done
   for link in "$root"/x-*; do
@@ -197,6 +200,7 @@ fi
 ```
 
 - 不带参数只建链接，属于蓝图确认后自动做的部分。
+- 它报“已经指向别处”的，是他已有的同名技能，链接指着别的仓库。脚本不会动它。把这一项列给他，由他选：给新技能换个名字，或者确认用新的换掉旧的。他确认换掉后，删除旧链接再跑一次脚本。
 - 它报“冲突，跳过”的如果是 `x-workbench`，那是他当初手动拷进技能目录的一份，仓库里的才是以后迭代的那份。告诉他这一点，他同意后删掉那份拷贝，再跑一次脚本。
 - `--rules` 会改全局指令文件，运行前先把要写入的内容和目标文件列给他，他确认后再跑。标记之外的内容不动。它提示“没有找到可写入的全局指令文件”时，把守则逐条抄进入口技能的“本工作台的要求”，这时不算重复，并如实告诉他守则只在这个工作台里生效。
 
