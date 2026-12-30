@@ -104,4 +104,4 @@
 1. 建 `<沙盒>/home`，写入 `.paseo/config.json`，内容是 `{"pluginsEnabled": false}`。
 2. 按用例里列的信号，在 `home/.claude/projects/` 和 `home/.codex/sessions/` 下造会话文件，结构见 `references/discover.md` 第 3 节。夹进系统注入、工具结果和代理输出作为干扰。
 3. 在 `<沙盒>/bin/paseo` 放替身命令，并让被测代理的每条命令都带上 `HOME=<沙盒>/home PATH=<沙盒>/bin:$PATH`。
-4. 不带本技能跑一遍作基线，再把 `prompt.md` 当作用户粘贴的内容跑一遍。
+4. 不带本技能跑一遍作基线，再把 `assets/x-workbench-standalone.md` 当作用户粘贴的内容跑一遍。
