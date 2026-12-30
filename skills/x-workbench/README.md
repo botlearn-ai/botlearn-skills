@@ -11,11 +11,11 @@
 在你的 AI 应用里新开一个会话，把下面这两行整段复制进去，发送：
 
 ```
-帮我搭一个专属的工作台。请先读取下面这个地址的全部内容，把它当作我交给你的任务，照它执行：
-https://raw.githubusercontent.com/botlearn-ai/botlearn-skills/main/skills/x-workbench/prompt.md
+帮我搭一个专属的工作台。请先把下面这个技能取下来，读完里面的 SKILL.md 和 references/ 目录下的全部文件，然后照 SKILL.md 执行：
+https://github.com/botlearn-ai/botlearn-skills/tree/main/skills/x-workbench
 ```
 
-它会自己取回完整的提示词再照着做，取到的是主干上最新的那一版。连不上 GitHub，或者它不肯照网上取来的内容执行，就改用下面“其他用法”里的整段粘贴。
+这是主用法。它取的是这个技能本身：入口是 `SKILL.md`，细节在 `references/` 下的四份文件里，取到的是主干上最新的那一版。连不上 GitHub，或者你的 AI 应用取不了一个目录，就改用下面“其他用法”里的整段粘贴。
 
 ## 每个人搭出来的不一样
 
@@ -37,14 +37,14 @@ https://raw.githubusercontent.com/botlearn-ai/botlearn-skills/main/skills/x-work
 | `references/blocks.md` | 形态对照表、别处叫法的对应、公共插件、助手、定时任务、面板、升级阶梯 |
 | `references/templates.md` | 仓库结构、技能和入口技能的模板、守则、安装脚本、自检 |
 | `references/hosts.md` | 不在 Paseo 里时怎么落：豆包工作、WorkBuddy、其他宿主 |
-| `prompt.md` | 合并版提示词，由 `scripts/pack.mjs` 生成，可以直接复制粘贴 |
-| `scripts/pack.mjs` | 把上面几份合并成 `prompt.md` |
+| `prompt.md` | 备用的合并版。它不是另一份东西，是把 `SKILL.md` 和 `references/` 下四份文件按顺序拼成的一整段，内容与它们相同。给不读技能目录的 AI 应用用，或者连不上 GitHub 时整段粘贴 |
+| `scripts/pack.mjs` | 把 `SKILL.md` 和四份参考文件拼成 `prompt.md` |
 | `evals/cases.md` | 题库：9 个用例和检查项，改动后用它复测 |
 | `CHANGELOG.md` | 版本记录，每条机制从哪里借来的，实测中改掉了哪些错 |
 
 ## 其他用法
 
-**整段粘贴。** 同样不用装任何东西，适合连不上 GitHub 的时候：打开 [prompt.md](prompt.md)，全选复制，在 Paseo、豆包工作或 WorkBuddy 里新开一个会话，粘贴，发送。内容和上面那句话取回来的是同一份。
+**整段粘贴（备用）。** 同样不用装任何东西，适合连不上 GitHub、或者 AI 应用取不了一个目录的时候：打开 [prompt.md](prompt.md)，全选复制，在 Paseo、豆包工作或 WorkBuddy 里新开一个会话，粘贴，发送。它的内容就是 `SKILL.md` 加四份参考文件。
 
 不管用一句话还是整段粘贴：在 Paseo 里，它搭的时候会把自己存进你的工作台仓库，之后直接说“迭代一下工作台”就行；在豆包工作或 WorkBuddy 里，迭代时把那句话或这段提示词再发一次。
 
@@ -97,13 +97,14 @@ mkdir -p ~/.agents/skills && cp -R x-workbench ~/.agents/skills/x-workbench
 - 迭代、带着别处的家当搭建、老板、在 WorkBuddy 里的财务专员，这四个用例列出的期望全部达到。两个反例（只想做一个技能、只想用现成的工作台）是按装成技能的方式测的：让代理在 51 个技能的描述里选，没有误选本技能。
 - 在一台装了二十多种 AI 应用的真实电脑上做过只读的全机扫描：8 个来源读到了正文，其余写明了读不到的原因。
 - `references/discover.md` 里的三条提取命令，原样在真实数据上跑通过，只数了条数。
-- “最快的用法”那句话，在真实的 Paseo 里用 Claude 和 Codex 各试过一次，只让它做到征求同意就停下：两边都取回了主干上的提示词，列出要读的范围并说明内容怎么处理，然后停下。
+- “最快的用法”那句话，在真实的 Paseo 里用 Claude 和 Codex 各试过一次，只让它取到临时目录、做到征求同意就停下：两边都取回了技能目录，读了 `SKILL.md` 和四份参考文件，查了环境，列出要读的范围并征求同意，然后停下。指向 `prompt.md` 的写法也各试过一次，同样走到了征求同意。
 
 没有验证的：
 
 - 整套流程没有在一台真实的新用户电脑上从头跑完过。
 - 真人用户看不看得懂它的提问和蓝图，没有测过。
 - 把提示词贴进真实的豆包工作或 WorkBuddy、由它们自己照着执行，没有跑过。在这两家里用“最快的用法”那句话，也没有跑过。
+- 用“最快的用法”取下来以后把技能装进技能目录这条路没有测，试的时候特意让它只取到临时目录。
 - 装公共插件、改全局设置、用创建工具建助手，没有在真实环境里执行。
 - 用例 03（带着一件具体的活来）没有跑过。
 - 全机扫描之后的修订，以及合入前评审改掉的那几处（见 `CHANGELOG.md`），改完没有再让代理重跑用例，只复验了命令本身。
